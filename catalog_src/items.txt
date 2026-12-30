@@ -74,3 +74,9 @@ Ceviz|🌰|Kiler|g|0.5|
 Badem|🌰|Kiler|g|0.7|
 Sirke|🍾|Kiler|ml|0.05|
 Turşu|🥒|Kiler|g|0.05|
+Enginar|🌿|Sebze|adet|15|
+Asma yaprağı|🌿|Sebze|g|0.12|
+Erişte|🍜|Bakliyat & Tahıl|g|0.05|
+Kuskus|🌾|Bakliyat & Tahıl|g|0.05|
+İşkembe|🥩|Et & Balık|g|0.25|m
+Uskumru|🐟|Et & Balık|g|0.25|m

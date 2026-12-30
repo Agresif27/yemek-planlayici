@@ -34,8 +34,15 @@ for line in open(os.path.join(here, 'items.txt'), encoding='utf-8'):
 names = {i['name'] for i in items}
 assert len(names) == len(items), 'yinelenen malzeme'
 
+# adı sonradan değişen tarifler eski kimliğini korur
+KEEP_ID = {
+    'Zeytinyağlı Yeşil Fasulye (Taze Fasulye)': 'taze-fasulye-zeytinyagli',
+    'Etli Yeşil Fasulye (Taze Fasulye)': 'etli-taze-fasulye',
+    'Tavuklu Yeşil Fasulye (Taze Fasulye)': 'tavuklu-taze-fasulye',
+}
+
 recipes, seen = [], set()
-for f in ['kahvalti.txt', 'ana_1.txt', 'ana_2.txt']:
+for f in ['kahvalti.txt', 'ana_1.txt', 'ana_2.txt', 'ev_yemekleri.txt']:
     for n, line in enumerate(open(os.path.join(here, f), encoding='utf-8'), 1):
         line = line.strip()
         if not line:
@@ -43,7 +50,7 @@ for f in ['kahvalti.txt', 'ana_1.txt', 'ana_2.txt']:
         parts = line.split('|')
         assert len(parts) == 6, f'{f}:{n} alan sayısı {len(parts)}'
         name, emoji, minutes, meals, ing, steps = parts[0], parts[1], parts[2], parts[3], parts[4], parts[5]
-        rid = slug(name)
+        rid = KEEP_ID.get(name) or slug(name)
         assert rid not in seen, f'yinelenen tarif {rid}'
         seen.add(rid)
         ings = {}
