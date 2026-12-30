@@ -44,7 +44,7 @@ class _RecipesPageState extends State<RecipesPage> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(children: [
-                for (final (m, label) in [(-1, 'Hepsi'), (0, 'Kahvaltı'), (1, 'Öğle'), (2, 'Akşam')])
+                for (final (m, label) in [(-1, 'Hepsi'), (0, 'Kahvaltı'), (1, 'Öğle'), (2, 'Akşam'), (3, 'Tatlılar'), (4, 'İçecekler')])
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
@@ -134,7 +134,7 @@ class _RecipeEditPageState extends State<RecipeEditPage> {
   void _save() {
     final name = nameC.text.trim();
     if (name.isEmpty) return setState(() => error = 'Tarif adını yazın');
-    if (meals.isEmpty) return setState(() => error = 'En az bir öğün seçin');
+    if (meals.isEmpty) return setState(() => error = 'En az bir öğün ya da tür seçin');
     if (qty.isEmpty) return setState(() => error = 'En az bir malzeme ekleyin');
     final ing = <String, double>{};
     for (final e in qty.entries) {
@@ -190,9 +190,9 @@ class _RecipeEditPageState extends State<RecipeEditPage> {
               ),
             ]),
             const SizedBox(height: 16),
-            Text('Hangi öğünde yenir?', style: Theme.of(context).textTheme.titleMedium),
+            Text('Ne zaman yenir / türü ne?', style: Theme.of(context).textTheme.titleMedium),
             Wrap(spacing: 8, children: [
-              for (var m = 0; m < 3; m++)
+              for (var m = 0; m < mealNames.length; m++)
                 FilterChip(
                   label: Text(mealNames[m]),
                   selected: meals.contains(m),

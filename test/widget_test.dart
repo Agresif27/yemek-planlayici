@@ -63,6 +63,14 @@ void main() {
     expect(s.plan[0], null);
   });
 
+  test('tatlı ve içecekler yüklenir ama plana girmez', () {
+    for (final m in [3, 4]) {
+      expect(recipes.where((r) => r.meals.contains(m)).isNotEmpty, true);
+    }
+    final s = AppState()..generatePlan();
+    expect(s.plan.every((id) => s.recipe(id!).isMeal), true);
+  });
+
   test('Türkçe arama harf farklarını tolere eder', () {
     expect(ui.matches('Pırasa', 'pirasa'), true);
     expect(ui.matches('Şehriye', 'SEHR'), true);

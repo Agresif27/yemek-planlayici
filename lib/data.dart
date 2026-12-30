@@ -24,7 +24,7 @@ class Item {
 class Recipe {
   final String id, name, emoji;
   final int minutes;
-  final List<int> meals; // 0 kahvaltı, 1 öğle, 2 akşam
+  final List<int> meals; // 0 kahvaltı, 1 öğle, 2 akşam, 3 tatlı, 4 içecek
   final Map<String, double> ing; // item name -> amount per person
   final List<String> steps;
   const Recipe(this.id, this.name, this.emoji, this.minutes, this.meals, this.ing, this.steps);
@@ -40,9 +40,13 @@ class Recipe {
       };
 
   bool get isCustom => id.startsWith('ozel-');
+
+  /// Haftalık plana girebilir mi? Tatlı ve içecekler plana girmez.
+  bool get isMeal => meals.any((m) => m < 3);
 }
 
-const mealNames = ['Kahvaltı', 'Öğle', 'Akşam'];
+/// İlk üçü plandaki öğünler; tatlı ve içecek yalnızca Tarifler sekmesinde.
+const mealNames = ['Kahvaltı', 'Öğle', 'Akşam', 'Tatlı', 'İçecek'];
 const mealEmojis = ['🌅', '☀️', '🌙'];
 
 const categories = ['Sebze', 'Meyve', 'Bakliyat & Tahıl', 'Süt & Yumurta', 'Et & Balık', 'Kiler'];
@@ -81,12 +85,15 @@ class Catalog {
     try {
       final m = jsonDecode(raw) as Map<String, dynamic>;
       final its = (m['items'] as List).map((e) => Item.fromJson(e)).toList();
-      final rs = (m['recipes'] as List).map((e) => Recipe.fromJson(e)).toList();
+      // Tatlı/içecekler ayrı anahtarda: eski sürümler bunları yok sayar, çökmez.
+      final rs = [...m['recipes'] as List, ...(m['extraRecipes'] ?? []) as List]
+          .map((e) => Recipe.fromJson(e))
+          .toList();
       final names = its.map((i) => i.name).toSet();
       if (its.isEmpty || rs.isEmpty) return null;
       for (final r in rs) {
         if (r.ing.isEmpty || r.meals.isEmpty) return null;
-        if (r.meals.any((x) => x < 0 || x > 2)) return null;
+        if (r.meals.any((x) => x < 0 || x >= mealNames.length)) return null;
         if (r.ing.keys.any((k) => !names.contains(k))) return null;
       }
       return _Parsed(m['version'] as int, its, rs);

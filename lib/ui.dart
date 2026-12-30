@@ -321,6 +321,21 @@ void showRecipeSheet(BuildContext context, {Recipe? recipe, int? slot}) {
                   ),
                 ])
               else ...[
+                if (!r.isMeal)
+                  FilledButton.icon(
+                    icon: const Icon(Icons.add_shopping_cart),
+                    label: const Text('Malzemeleri listeye ekle'),
+                    onPressed: () {
+                      var n = 0;
+                      for (final e in r.ing.entries) {
+                        if (state.owned.contains(e.key)) continue;
+                        if (state.addExtra('${e.key} ${fmtQty(items[e.key]!, e.value * state.people)}')) n++;
+                      }
+                      toast(n == 0 ? 'Eklenecek yeni malzeme yok' : '$n malzeme listeye eklendi');
+                      Navigator.pop(c);
+                    },
+                  )
+                else
                 FilledButton.icon(
                   icon: const Icon(Icons.event_available),
                   label: const Text('Plana ekle'),

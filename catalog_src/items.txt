@@ -80,3 +80,16 @@ Erişte|🍜|Bakliyat & Tahıl|g|0.05|
 Kuskus|🌾|Bakliyat & Tahıl|g|0.05|
 İşkembe|🥩|Et & Balık|g|0.25|m
 Uskumru|🐟|Et & Balık|g|0.25|m
+Şeker|🍬|Kiler|g|0.04|
+Kakao|🍫|Kiler|g|0.4|
+Nişasta|🌾|Kiler|g|0.06|
+Çikolata|🍫|Kiler|g|0.4|a
+Çay|🍵|Kiler|g|0.3|
+Türk kahvesi|☕|Kiler|g|0.6|
+Tel kadayıf|🍜|Bakliyat & Tahıl|g|0.12|
+Güllaç yaprağı|🫓|Bakliyat & Tahıl|g|0.2|
+Buğday|🌾|Bakliyat & Tahıl|g|0.04|
+Bisküvi|🍪|Kiler|g|0.15|a
+Ayva|🍐|Meyve|adet|10|
+Vişne|🍒|Meyve|g|0.1|
+Balkabağı|🎃|Sebze|g|0.03|
